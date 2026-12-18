@@ -32,6 +32,10 @@ namespace XF1205_FFire
         public string NGFinalReason { get; set; } = string.Empty;
         public string TestAddressOption { get; set; } = string.Empty;
         public string OtherTestAddress { get; set; } = string.Empty;
+        public string OilType { get; set; } = string.Empty; //食用油品类
+        public string OilAmount { get; set; } = string.Empty; //食用油用量
+        public int OilFullFireTime { get; set; } = 0; //油面全部起火时间(min)
+        public double OilFullFireTemp { get; set; } = 0.0; //油面全部起火温度(℃)
 
         public DataModel()
         {            

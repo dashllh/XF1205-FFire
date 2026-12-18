@@ -44,6 +44,10 @@
             label5 = new Label();
             label4 = new Label();
             groupBox2 = new GroupBox();
+            txtOilAmount = new TextBox();
+            label17 = new Label();
+            txtOilType = new TextBox();
+            label16 = new Label();
             label15 = new Label();
             label14 = new Label();
             txtSamplePrepareTime = new TextBox();
@@ -85,7 +89,7 @@
             // btnConfirm
             // 
             btnConfirm.Anchor = AnchorStyles.None;
-            btnConfirm.Location = new Point(343, 707);
+            btnConfirm.Location = new Point(343, 748);
             btnConfirm.Margin = new Padding(4);
             btnConfirm.Name = "btnConfirm";
             btnConfirm.Size = new Size(105, 40);
@@ -97,7 +101,7 @@
             // btnCancel
             // 
             btnCancel.Anchor = AnchorStyles.None;
-            btnCancel.Location = new Point(456, 707);
+            btnCancel.Location = new Point(456, 748);
             btnCancel.Margin = new Padding(4);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(105, 40);
@@ -225,6 +229,10 @@
             // 
             // groupBox2
             // 
+            groupBox2.Controls.Add(txtOilAmount);
+            groupBox2.Controls.Add(label17);
+            groupBox2.Controls.Add(txtOilType);
+            groupBox2.Controls.Add(label16);
             groupBox2.Controls.Add(label15);
             groupBox2.Controls.Add(label14);
             groupBox2.Controls.Add(txtSamplePrepareTime);
@@ -239,10 +247,49 @@
             groupBox2.Margin = new Padding(4);
             groupBox2.Name = "groupBox2";
             groupBox2.Padding = new Padding(4);
-            groupBox2.Size = new Size(546, 169);
+            groupBox2.Size = new Size(546, 204);
             groupBox2.TabIndex = 9;
             groupBox2.TabStop = false;
             groupBox2.Text = "样品信息";
+            // 
+            // txtOilAmount
+            // 
+            txtOilAmount.DataBindings.Add(new Binding("Text", dataModelBindingSource, "SampleId", true));
+            txtOilAmount.Location = new Point(388, 159);
+            txtOilAmount.Margin = new Padding(4);
+            txtOilAmount.Name = "txtOilAmount";
+            txtOilAmount.Size = new Size(138, 27);
+            txtOilAmount.TabIndex = 14;
+            txtOilAmount.TextAlign = HorizontalAlignment.Center;
+            // 
+            // label17
+            // 
+            label17.AutoSize = true;
+            label17.Location = new Point(299, 162);
+            label17.Margin = new Padding(4, 0, 4, 0);
+            label17.Name = "label17";
+            label17.Size = new Size(88, 20);
+            label17.TabIndex = 13;
+            label17.Text = "植物油用量:";
+            // 
+            // txtOilType
+            // 
+            txtOilType.DataBindings.Add(new Binding("Text", dataModelBindingSource, "SampleId", true));
+            txtOilType.Location = new Point(108, 159);
+            txtOilType.Margin = new Padding(4);
+            txtOilType.Name = "txtOilType";
+            txtOilType.Size = new Size(183, 27);
+            txtOilType.TabIndex = 12;
+            // 
+            // label16
+            // 
+            label16.AutoSize = true;
+            label16.Location = new Point(24, 162);
+            label16.Margin = new Padding(4, 0, 4, 0);
+            label16.Name = "label16";
+            label16.Size = new Size(88, 20);
+            label16.TabIndex = 11;
+            label16.Text = "植物油品类:";
             // 
             // label15
             // 
@@ -273,7 +320,7 @@
             // txtSamplePrepareTime
             // 
             txtSamplePrepareTime.DataBindings.Add(new Binding("Text", dataModelBindingSource, "ProductPrepareTime", true));
-            txtSamplePrepareTime.Location = new Point(108, 113);
+            txtSamplePrepareTime.Location = new Point(108, 114);
             txtSamplePrepareTime.Margin = new Padding(4);
             txtSamplePrepareTime.Name = "txtSamplePrepareTime";
             txtSamplePrepareTime.Size = new Size(418, 27);
@@ -282,7 +329,7 @@
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(24, 116);
+            label6.Location = new Point(24, 117);
             label6.Margin = new Padding(4, 0, 4, 0);
             label6.Name = "label6";
             label6.Size = new Size(73, 20);
@@ -299,7 +346,7 @@
             groupBox3.Controls.Add(label11);
             groupBox3.Controls.Add(txtRptId);
             groupBox3.Controls.Add(label10);
-            groupBox3.Location = new Point(15, 288);
+            groupBox3.Location = new Point(15, 323);
             groupBox3.Margin = new Padding(4);
             groupBox3.Name = "groupBox3";
             groupBox3.Padding = new Padding(4);
@@ -392,7 +439,7 @@
             groupBox4.Controls.Add(label8);
             groupBox4.Controls.Add(txtApparatusName);
             groupBox4.Controls.Add(label7);
-            groupBox4.Location = new Point(15, 432);
+            groupBox4.Location = new Point(15, 467);
             groupBox4.Margin = new Padding(4);
             groupBox4.Name = "groupBox4";
             groupBox4.Padding = new Padding(4);
@@ -461,7 +508,7 @@
             // btnClearInput
             // 
             btnClearInput.Anchor = AnchorStyles.None;
-            btnClearInput.Location = new Point(15, 707);
+            btnClearInput.Location = new Point(15, 748);
             btnClearInput.Margin = new Padding(4);
             btnClearInput.Name = "btnClearInput";
             btnClearInput.Size = new Size(105, 40);
@@ -476,7 +523,7 @@
             groupBox5.Controls.Add(rdoAddress2);
             groupBox5.Controls.Add(rdoAddress1);
             groupBox5.Controls.Add(txtTestMemo);
-            groupBox5.Location = new Point(15, 571);
+            groupBox5.Location = new Point(15, 606);
             groupBox5.Margin = new Padding(4);
             groupBox5.Name = "groupBox5";
             groupBox5.Padding = new Padding(4);
@@ -538,7 +585,7 @@
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(579, 765);
+            ClientSize = new Size(579, 805);
             Controls.Add(groupBox5);
             Controls.Add(btnClearInput);
             Controls.Add(groupBox4);
@@ -617,5 +664,9 @@
         private TextBox txtOtherTestAddress;
         private RadioButton rdoAddress2;
         private RadioButton rdoAddress1;
+        private TextBox txtOilAmount;
+        private Label label17;
+        private TextBox txtOilType;
+        private Label label16;
     }
 }

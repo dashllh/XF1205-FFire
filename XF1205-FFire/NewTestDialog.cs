@@ -53,6 +53,8 @@ namespace XF1205_FFire
                 dataModel.ProductName = txtProductName.Text;
                 dataModel.SampleId = txtSampleId.Text;
                 dataModel.TestId = txtTestId.Text;
+                dataModel.OilType = txtOilType.Text;
+                dataModel.OilAmount = txtOilAmount.Text;
                 dataModel.ProductPrepareTime = txtSamplePrepareTime.Text;
                 // 试验信息
                 dataModel.ReportId = txtRptId.Text;
@@ -99,6 +101,8 @@ namespace XF1205_FFire
 
                 txtProductName.Text = dataModel.ProductName;
                 txtSampleId.Text = dataModel.SampleId;
+                txtOilType.Text = dataModel.OilType;
+                txtOilAmount.Text = dataModel.OilAmount.ToString();
                 txtSamplePrepareTime.Text = dataModel.ProductPrepareTime;
                 txtOperator.Text = dataModel.Operator;
                 txtRptId.Text = dataModel.ReportId;
@@ -116,6 +120,8 @@ namespace XF1205_FFire
         {
             txtSampleId.Text = string.Empty;
             txtRptId.Text = string.Empty;
+            txtOilType.Text = string.Empty;
+            txtOilAmount.Text = string.Empty;
             txtProductName.Text = string.Empty;
             txtTestId.Text = string.Empty;
             txtSamplePrepareTime.Text = string.Empty;

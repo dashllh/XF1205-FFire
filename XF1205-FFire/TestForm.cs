@@ -1,4 +1,5 @@
 ﻿
+using DevExpress.XtraSpreadsheet.Import.Xls;
 using DevExpress.XtraSpreadsheet.Model;
 using Microsoft.Office.Interop.Excel;
 using System;
@@ -34,6 +35,25 @@ namespace XF1205_FFire
         // 开始2Min计时
         private void btnStartTest_Click(object sender, EventArgs e)
         {
+            //记录 油面全部起火时间(min) 与 油面全部起火温度(℃)
+            if(int.TryParse(lblHeatTime.Text,out int time))
+            {
+                txtOilFireTime.Text = (time / 60).ToString();
+            }
+            else
+            {
+                txtOilFireTime.Text = string.Empty;
+            }
+
+            if(double.TryParse(lblOilTemperature.Text,out double temp))
+            {
+                txtOilFireTemp.Text = temp.ToString("0.0");
+            }
+            else
+            {
+                txtOilFireTemp.Text = string.Empty;
+            }
+            
             // 启动界面计时器,只负责更新并显示计时值
             _counter = 0;
             timer_counting.Start();
@@ -139,6 +159,8 @@ namespace XF1205_FFire
                 txtNGReason2.Text = string.Empty;
                 txtNGReason3.Text = string.Empty;
                 txtNGReasonFinalResult.Text = string.Empty;
+                txtOilFireTime.Text = string.Empty;
+                txtOilFireTemp.Text = string.Empty;
                 // 设置生成报表按钮无效
                 btnGenerateReport.Enabled = false;
             }));
@@ -147,11 +169,35 @@ namespace XF1205_FFire
         private void btnGenerateReport_Click(object sender, EventArgs e)
         {
             // 检查试验记录及结论是否录入完整
-            if(!rdoOKFinalResult.Checked && !rdoNGFinalResult.Checked)
+            if (!rdoOKFinalResult.Checked && !rdoNGFinalResult.Checked)
             {
                 MessageBox.Show("请录入试验结论!", "系统提示", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
+            //记录 油面全部起火时间(min) 与 油面全部起火温度(℃)
+            DataModel? dataModel = AppData.Data?["TestData"] as DataModel;
+            if (dataModel != null)
+            {
+                if (int.TryParse(txtOilFireTime.Text, out int time))
+                {
+                    dataModel.OilFullFireTime = time;
+                }
+                else
+                {
+                    dataModel.OilFullFireTime = 0;
+                }
+
+                if (double.TryParse(txtOilFireTemp.Text, out double temp))
+                {
+                    dataModel.OilFullFireTemp = temp;
+                }
+                else
+                {
+                    dataModel.OilFullFireTemp = 0.0;
+                }
+            }
+
             recorder.OutputTestData();
         }
 
@@ -215,7 +261,7 @@ namespace XF1205_FFire
             {
                 dataModel.FinalResult = rdoOKFinalResult.Checked ? true : false;
             }
-            if(rdoOKFinalResult.Checked)
+            if (rdoOKFinalResult.Checked)
             {
                 txtNGReasonFinalResult.Enabled = false;
             }
@@ -300,6 +346,6 @@ namespace XF1205_FFire
             btnStartHeat.Enabled = true;
             btnStopHeat.Enabled = false;
             btnStartHeat.Focus();
-        }        
+        }
     }
 }

@@ -39,6 +39,10 @@
             lblOilTemperature = new Label();
             label3 = new Label();
             groupBox6 = new GroupBox();
+            txtOilFireTemp = new TextBox();
+            txtOilFireTime = new TextBox();
+            label6 = new Label();
+            label5 = new Label();
             panel3 = new Panel();
             rdoNG3 = new RadioButton();
             rdoOK3 = new RadioButton();
@@ -160,6 +164,10 @@
             // 
             // groupBox6
             // 
+            groupBox6.Controls.Add(txtOilFireTemp);
+            groupBox6.Controls.Add(txtOilFireTime);
+            groupBox6.Controls.Add(label6);
+            groupBox6.Controls.Add(label5);
             groupBox6.Controls.Add(panel3);
             groupBox6.Controls.Add(panel2);
             groupBox6.Controls.Add(panel1);
@@ -170,16 +178,54 @@
             groupBox6.Margin = new Padding(4);
             groupBox6.Name = "groupBox6";
             groupBox6.Padding = new Padding(4);
-            groupBox6.Size = new Size(730, 160);
+            groupBox6.Size = new Size(730, 209);
             groupBox6.TabIndex = 14;
             groupBox6.TabStop = false;
             groupBox6.Text = "试验记录";
+            // 
+            // txtOilFireTemp
+            // 
+            txtOilFireTemp.BorderStyle = BorderStyle.FixedSingle;
+            txtOilFireTemp.Location = new Point(552, 168);
+            txtOilFireTemp.Name = "txtOilFireTemp";
+            txtOilFireTemp.Size = new Size(125, 27);
+            txtOilFireTemp.TabIndex = 17;
+            txtOilFireTemp.TextAlign = HorizontalAlignment.Center;
+            // 
+            // txtOilFireTime
+            // 
+            txtOilFireTime.BorderStyle = BorderStyle.FixedSingle;
+            txtOilFireTime.Location = new Point(204, 168);
+            txtOilFireTime.Name = "txtOilFireTime";
+            txtOilFireTime.Size = new Size(125, 27);
+            txtOilFireTime.TabIndex = 3;
+            txtOilFireTime.TextAlign = HorizontalAlignment.Center;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(387, 170);
+            label6.Margin = new Padding(4, 0, 4, 0);
+            label6.Name = "label6";
+            label6.Size = new Size(158, 20);
+            label6.TabIndex = 16;
+            label6.Text = "油面全部起火温度(℃):";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Location = new Point(27, 170);
+            label5.Margin = new Padding(4, 0, 4, 0);
+            label5.Name = "label5";
+            label5.Size = new Size(170, 20);
+            label5.TabIndex = 15;
+            label5.Text = "油面全部起火时间(min):";
             // 
             // panel3
             // 
             panel3.Controls.Add(rdoNG3);
             panel3.Controls.Add(rdoOK3);
-            panel3.Location = new Point(484, 117);
+            panel3.Location = new Point(495, 69);
             panel3.Margin = new Padding(4);
             panel3.Name = "panel3";
             panel3.Size = new Size(221, 38);
@@ -191,9 +237,9 @@
             rdoNG3.Location = new Point(115, 7);
             rdoNG3.Margin = new Padding(4);
             rdoNG3.Name = "rdoNG3";
-            rdoNG3.Size = new Size(105, 24);
+            rdoNG3.Size = new Size(75, 24);
             rdoNG3.TabIndex = 10;
-            rdoNG3.Text = "不符合要求";
+            rdoNG3.Text = "不符合";
             rdoNG3.UseVisualStyleBackColor = true;
             rdoNG3.CheckedChanged += rdoNG3_CheckedChanged;
             // 
@@ -203,9 +249,9 @@
             rdoOK3.Location = new Point(12, 7);
             rdoOK3.Margin = new Padding(4);
             rdoOK3.Name = "rdoOK3";
-            rdoOK3.Size = new Size(90, 24);
+            rdoOK3.Size = new Size(60, 24);
             rdoOK3.TabIndex = 9;
-            rdoOK3.Text = "符合要求";
+            rdoOK3.Text = "符合";
             rdoOK3.UseVisualStyleBackColor = true;
             rdoOK3.CheckedChanged += rdoOK3_CheckedChanged;
             // 
@@ -213,7 +259,7 @@
             // 
             panel2.Controls.Add(rdoNG2);
             panel2.Controls.Add(rdoOK2);
-            panel2.Location = new Point(485, 78);
+            panel2.Location = new Point(496, 30);
             panel2.Margin = new Padding(4);
             panel2.Name = "panel2";
             panel2.Size = new Size(220, 32);
@@ -225,9 +271,9 @@
             rdoNG2.Location = new Point(114, 4);
             rdoNG2.Margin = new Padding(4);
             rdoNG2.Name = "rdoNG2";
-            rdoNG2.Size = new Size(105, 24);
+            rdoNG2.Size = new Size(75, 24);
             rdoNG2.TabIndex = 9;
-            rdoNG2.Text = "不符合要求";
+            rdoNG2.Text = "不符合";
             rdoNG2.UseVisualStyleBackColor = true;
             rdoNG2.CheckedChanged += rdoNG2_CheckedChanged;
             // 
@@ -237,9 +283,9 @@
             rdoOK2.Location = new Point(10, 4);
             rdoOK2.Margin = new Padding(4);
             rdoOK2.Name = "rdoOK2";
-            rdoOK2.Size = new Size(90, 24);
+            rdoOK2.Size = new Size(60, 24);
             rdoOK2.TabIndex = 8;
-            rdoOK2.Text = "符合要求";
+            rdoOK2.Text = "符合";
             rdoOK2.UseVisualStyleBackColor = true;
             rdoOK2.CheckedChanged += rdoOK2_CheckedChanged;
             // 
@@ -247,7 +293,7 @@
             // 
             panel1.Controls.Add(rdoNG1);
             panel1.Controls.Add(rdoOK1);
-            panel1.Location = new Point(485, 30);
+            panel1.Location = new Point(496, 114);
             panel1.Margin = new Padding(4);
             panel1.Name = "panel1";
             panel1.Size = new Size(220, 41);
@@ -259,9 +305,9 @@
             rdoNG1.Location = new Point(113, 8);
             rdoNG1.Margin = new Padding(4);
             rdoNG1.Name = "rdoNG1";
-            rdoNG1.Size = new Size(105, 24);
+            rdoNG1.Size = new Size(75, 24);
             rdoNG1.TabIndex = 8;
-            rdoNG1.Text = "不符合要求";
+            rdoNG1.Text = "不符合";
             rdoNG1.UseVisualStyleBackColor = true;
             rdoNG1.CheckedChanged += rdoNG1_CheckedChanged;
             // 
@@ -271,41 +317,41 @@
             rdoOK1.Location = new Point(10, 8);
             rdoOK1.Margin = new Padding(4);
             rdoOK1.Name = "rdoOK1";
-            rdoOK1.Size = new Size(90, 24);
+            rdoOK1.Size = new Size(60, 24);
             rdoOK1.TabIndex = 7;
-            rdoOK1.Text = "符合要求";
+            rdoOK1.Text = "符合";
             rdoOK1.UseVisualStyleBackColor = true;
             rdoOK1.CheckedChanged += rdoOK1_CheckedChanged;
             // 
             // label16
             // 
             label16.AutoSize = true;
-            label16.Location = new Point(27, 124);
+            label16.Location = new Point(27, 76);
             label16.Margin = new Padding(4, 0, 4, 0);
             label16.Name = "label16";
-            label16.Size = new Size(300, 20);
+            label16.Size = new Size(451, 20);
             label16.TabIndex = 2;
-            label16.Text = "移开灭火毯后3min内油盘中残油不再自燃。";
+            label16.Text = "灭火毯应能扑灭F类火, 移开灭火毯后3min内油盘中残油不再自燃。";
             // 
             // label15
             // 
             label15.AutoSize = true;
-            label15.Location = new Point(27, 82);
+            label15.Location = new Point(27, 34);
             label15.Margin = new Padding(4, 0, 4, 0);
             label15.Name = "label15";
-            label15.Size = new Size(309, 20);
+            label15.Size = new Size(460, 20);
             label15.TabIndex = 1;
-            label15.Text = "移开灭火毯后看不到火焰且油盘中还有残油。";
+            label15.Text = "灭火毯应能扑灭F类火, 移开灭火毯后看不到火焰且油盘中还有残油。";
             // 
             // label14
             // 
             label14.AutoSize = true;
-            label14.Location = new Point(27, 39);
+            label14.Location = new Point(27, 123);
             label14.Margin = new Padding(4, 0, 4, 0);
             label14.Name = "label14";
-            label14.Size = new Size(453, 20);
+            label14.Size = new Size(302, 20);
             label14.TabIndex = 0;
-            label14.Text = "灭火毯应能扑灭F类火; 在试验过程中, 灭火毯应保持完整不被烧穿。";
+            label14.Text = "在试验过程中, 灭火毯应保持完整不被烧穿。";
             // 
             // txtNGReason3
             // 
@@ -444,7 +490,7 @@
             // btnGenerateReport
             // 
             btnGenerateReport.Enabled = false;
-            btnGenerateReport.Location = new Point(1121, 504);
+            btnGenerateReport.Location = new Point(1121, 524);
             btnGenerateReport.Margin = new Padding(4);
             btnGenerateReport.Name = "btnGenerateReport";
             btnGenerateReport.Size = new Size(134, 49);
@@ -455,7 +501,7 @@
             // 
             // btnCloseWindow
             // 
-            btnCloseWindow.Location = new Point(1121, 567);
+            btnCloseWindow.Location = new Point(1121, 587);
             btnCloseWindow.Margin = new Padding(4);
             btnCloseWindow.Name = "btnCloseWindow";
             btnCloseWindow.Size = new Size(134, 49);
@@ -571,7 +617,7 @@
             groupBox5.Controls.Add(rdoOKFinalResult);
             groupBox5.Location = new Point(789, 467);
             groupBox5.Name = "groupBox5";
-            groupBox5.Size = new Size(306, 160);
+            groupBox5.Size = new Size(306, 209);
             groupBox5.TabIndex = 26;
             groupBox5.TabStop = false;
             groupBox5.Text = "试验结论";
@@ -591,9 +637,9 @@
             rdoNGFinalResult.AutoSize = true;
             rdoNGFinalResult.Location = new Point(28, 80);
             rdoNGFinalResult.Name = "rdoNGFinalResult";
-            rdoNGFinalResult.Size = new Size(113, 24);
+            rdoNGFinalResult.Size = new Size(83, 24);
             rdoNGFinalResult.TabIndex = 1;
-            rdoNGFinalResult.Text = "不符合要求 :";
+            rdoNGFinalResult.Text = "不符合 :";
             rdoNGFinalResult.UseVisualStyleBackColor = true;
             rdoNGFinalResult.CheckedChanged += rdoNGFinalResult_CheckedChanged;
             // 
@@ -602,9 +648,9 @@
             rdoOKFinalResult.AutoSize = true;
             rdoOKFinalResult.Location = new Point(28, 37);
             rdoOKFinalResult.Name = "rdoOKFinalResult";
-            rdoOKFinalResult.Size = new Size(90, 24);
+            rdoOKFinalResult.Size = new Size(60, 24);
             rdoOKFinalResult.TabIndex = 0;
-            rdoOKFinalResult.Text = "符合要求";
+            rdoOKFinalResult.Text = "符合";
             rdoOKFinalResult.UseVisualStyleBackColor = true;
             rdoOKFinalResult.CheckedChanged += rdoOKFinalResult_CheckedChanged;
             // 
@@ -612,7 +658,7 @@
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1287, 645);
+            ClientSize = new Size(1287, 689);
             Controls.Add(groupBox5);
             Controls.Add(btnStopHeat);
             Controls.Add(btnStartHeat);
@@ -705,5 +751,9 @@
         private TextBox txtNGReasonFinalResult;
         private RadioButton rdoNGFinalResult;
         private RadioButton rdoOKFinalResult;
+        private Label label5;
+        private TextBox txtOilFireTemp;
+        private TextBox txtOilFireTime;
+        private Label label6;
     }
 }

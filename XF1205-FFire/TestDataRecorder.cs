@@ -109,8 +109,8 @@ namespace XF1205_FFire
             }
 
             /* 创建本地存储目录 */
-            //string prodpath = $"E:\\灭火毯项目报表部署文件\\XF 1205-2014 FFire\\{_dataModel.SampleId}";
-            string prodpath = $"D:\\XF 1205-2014 FFire\\{_dataModel.SampleId}";
+            string prodpath = $"E:\\灭火毯项目报表部署文件\\XF 1205-2014 FFire\\{_dataModel.SampleId}";
+            //string prodpath = $"D:\\XF 1205-2014 FFire\\{_dataModel.SampleId}";
             string smppath = $"{prodpath}\\{_dataModel.TestId}";
             string datapath = $"{smppath}\\data";
             string rptpath = $"{smppath}\\report";
@@ -145,8 +145,8 @@ namespace XF1205_FFire
                                   // 字符类型引用符 format.TextQualifier = '"';
                 };
 
-                //using (ExcelPackage excelPack = new ExcelPackage(new FileInfo(@"E:\\灭火毯项目报表部署文件\\XF 1205-2014 FFire\\chart_template.xlsx")))
-                using (ExcelPackage excelPack = new ExcelPackage(new FileInfo(@"D:\\XF 1205-2014 FFire\\chart_template.xlsx"))) 
+                using (ExcelPackage excelPack = new ExcelPackage(new FileInfo(@"E:\\灭火毯项目报表部署文件\\XF 1205-2014 FFire\\chart_template.xlsx")))
+                //using (ExcelPackage excelPack = new ExcelPackage(new FileInfo(@"D:\\XF 1205-2014 FFire\\chart_template.xlsx"))) 
                 {
                     // 加载传感器温度原始数据
                     excelPack.Workbook.Worksheets[0].Cells["A1"].LoadFromText(new FileInfo($"{datapath}\\sensordata.csv"), format,
@@ -178,8 +178,8 @@ namespace XF1205_FFire
                 // 使用 DevExpress Office API 填写Word格式的试验报表
                 using (var wordProcessor = new RichEditDocumentServer())
                 {
-                    //wordProcessor.LoadDocument(@"E:\\灭火毯项目报表部署文件\\XF 1205-2014 FFire\\template.docx");
-                    wordProcessor.LoadDocument(@"D:\\XF 1205-2014 FFire\\template.docx");                    
+                    wordProcessor.LoadDocument(@"E:\\灭火毯项目报表部署文件\\XF 1205-2014 FFire\\template.docx");
+                    //wordProcessor.LoadDocument(@"D:\\XF 1205-2014 FFire\\template.docx");                    
                     Document document = wordProcessor.Document;
                     // 设置Word格式试验报表的表格数据
                     /* 填充非表格化数据 */
@@ -201,6 +201,14 @@ namespace XF1205_FFire
                     document.Replace(document.FindAll("[testid]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.TestId);
                     // 检验依据
                     document.Replace(document.FindAll("[testaccord]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.TestAccord);
+                    //食用油品类
+                    document.Replace(document.FindAll("[oiltype]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.OilType);
+                    //食用油用量
+                    document.Replace(document.FindAll("[oilamount]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.OilAmount);
+                    //油面全部起火时间(min)
+                    document.Replace(document.FindAll("[oilfullfiretime]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.OilFullFireTime.ToString());
+                    //油面全部起火温度(℃)
+                    document.Replace(document.FindAll("[oilfullfiretemp]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.OilFullFireTemp.ToString("0.0"));
                     // 样品养护时间
                     document.Replace(document.FindAll("[productpreparetime]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.ProductPrepareTime);
                     // 设备检定日期
@@ -208,13 +216,13 @@ namespace XF1205_FFire
                     // 设备编号
                     document.Replace(document.FindAll("[apparatusid]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.ApparatusId);
                     // 试验结论1
-                    document.Replace(document.FindAll("[result1]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.Result1 ? "■ 符合要求 \r□ 不符合要求" : "□ 符合要求 \r■ " + _dataModel.NGReason1 + "不符合要求");
+                    document.Replace(document.FindAll("[result1]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.Result1 ? "■ 符合 \r□ 不符合" : "□ 符合 \r■ " + _dataModel.NGReason1 + "不符合");
                     // 试验结论2
-                    document.Replace(document.FindAll("[result2]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.Result2 ? "■ 符合要求 \r□ 不符合要求" : "□ 符合要求 \r■ " + _dataModel.NGReason2 + "不符合要求");
+                    document.Replace(document.FindAll("[result2]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.Result2 ? "■ 符合 \r□ 不符合" : "□ 符合 \r■ " + _dataModel.NGReason2 + "不符合");
                     // 试验结论3
-                    document.Replace(document.FindAll("[result3]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.Result3 ? "■ 符合要求 \r□ 不符合要求" : "□ 符合要求 \r■ " + _dataModel.NGReason3 + "不符合要求");
+                    document.Replace(document.FindAll("[result3]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.Result3 ? "■ 符合 \r□ 不符合" : "□ 符合 \r■ " + _dataModel.NGReason3 + "不符合");
                     // 最终试验结论
-                    document.Replace(document.FindAll("[finalresult]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.FinalResult ? "■ 符合要求 \r□ 不符合要求" : "□ 符合要求 \r■ " + "不符合要求: " + _dataModel.NGFinalReason);
+                    document.Replace(document.FindAll("[finalresult]", DevExpress.XtraRichEdit.API.Native.SearchOptions.WholeWord)[0], _dataModel.FinalResult ? "■ 符合 \r□ 不符合" : "□ 符合 \r■ " + "不符合: " + _dataModel.NGFinalReason);
                     // 试验地点
                     if (_dataModel.TestAddressOption == "1")
                     {
